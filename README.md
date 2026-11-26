@@ -1,109 +1,58 @@
-# Plataforma Web de Casos Clínicos Interactivos & Visualización 3D
+# Plataforma de Casos Clínicos Interactivos
 
-> **Plataforma web educativa para la salud y educación médica:** Interfaz inmersiva para el análisis de patologías complejas mediante renderizado de modelos anatómicos 3D interactivos, infografías secuenciales y diseño UI/UX responsive.
+Sitio web educativo que reúne casos clínicos y recursos visuales para explorar patologías y estructuras anatómicas. Incluye modelos 3D, infografías y una sección interactiva sobre el manguito rotador.
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![3D Model-Viewer](https://img.shields.io/badge/3D_WebGL-Google_ModelViewer-4285F4?style=for-the-badge)
+## Sitio web
 
----
+[Visitar la plataforma en GitHub Pages](https://camiloalarcon25.github.io/Proyecto-Casos-Cl-nicos/)
 
-## Navegación Rápida
-[← Volver al Portafolio Principal](https://camiloalarcon25.github.io/Mi_Portafolio_v1/) \| **[Acceder al Sitio Web en Vivo](https://camiloalarcon25.github.io/Proyecto-Casos-Cl-nicos/)**
+[← Volver al portafolio principal](https://camiloalarcon25.github.io/Mi_Portafolio_v1/)
 
-- [Vista General de la Plataforma](#vista-general-de-la-plataforma)
-- [El Desafío de Diseño y Propósito](#el-desafío-de-diseño-y-propósito)
-- [Arquitectura Frontend y Stack Tecnológico](#arquitectura)
-- [Características Clave y Experiencia de Usuario](#características-clave-y-experiencia-de-usuario)
-- [Vistas Detalladas](#vistas)
-- [Estructura del Proyecto](#estructura-del-proyecto)
-- [Recursos del Repositorio](#recursos-del-repositorio)
+## Casos y módulos
 
----
+| Página | Contenido |
+|---|---|
+| `acv.html` | Caso clínico de accidente cerebrovascular isquémico, modelo 3D e infografías navegables. |
+| `parkinson.html` | Caso clínico de Parkinson, modelo 3D e infografías navegables. |
+| `alzheimer.html` | Caso clínico de Alzheimer y comparativa de modelos 3D cerebrales. |
+| `manguito.html` | Explorador interactivo de los músculos del manguito rotador. |
 
-## Vista General de la Plataforma
+## Funcionalidades
 
-> *Experiencia de usuario optimizada para la exploración médica: navegación fluida por casos clínicos con visores 3D manipulables en tiempo real.*
+- Navegación desde una página principal con tarjetas para cada caso.
+- Visualización de modelos anatómicos 3D manipulables.
+- Carruseles de imágenes para los casos de ACV y Parkinson.
+- Selección de músculos del manguito rotador para consultar su ubicación y función.
+- Diseño adaptable a pantallas de escritorio y dispositivos móviles.
 
-![Plataforma web](Pag_Principal.PNG)
+## Tecnologías
 
----
+- **HTML5** para la estructura de las páginas.
+- **CSS3** para el diseño y la adaptación a distintos tamaños de pantalla.
+- **JavaScript** para los carruseles y la interacción del explorador anatómico.
+- **Google `<model-viewer>`** para mostrar modelos 3D en el navegador.
+- **Google Fonts:** Playfair Display e Inter.
 
-## El Desafío de Diseño y Propósito
-
-El aprendizaje de patologías complejas (como un Accidente Cerebrovascular o la enfermedad de Parkinson) suele verse limitado por material de estudio bidimensional estático.
-
-El objetivo de este desarrollo fue **crear una herramienta EdTech/MedTech interactiva y accesible desde el navegador** capaz de responder a necesidades clave:
-1. **Visualización Anatómica Inmersiva:** Permitir al usuario manipular, rotar y hacer zoom sobre estructuras anatómicas tridimensionales (`.glb`) sin requerir plugins externos o software pesado.
-2. **Navegación Secuencial e Intuitiva:** Organizar la información médica mediante carruseles dinámicos para guiar al estudiante paso a paso por la fisiopatología.
-3. **Multi-Dispositivo sin Fricción:** Garantizar el rendimiento fluido tanto en ordenadores de escritorio como en smartphones/tablets.
-
----
-
-## <a name="arquitectura"></a>Arquitectura Frontend y Stack Tecnológico
-
-El proyecto está desarrollado utilizando estándares web modernos para lograr máxima velocidad de carga y total independencia de frameworks pesados:
+## Organización del proyecto
 
 ```text
-[ Documentos HTML5 Semánticos ] ──( Modulos CSS3 / Grid & Flex )──> [ UI/UX Responsive ]
-                                        │
-                                        └──( Google Model-Viewer / WebGL )──> [ Renders 3D en Vivo ]
-                                        │
-                                        └──( JavaScript Vanilla )──> [ Carruseles & Control DOM ]
-```
-
-### Especificación Técnica
-
-| Capa / Herramienta | Tecnología | Función en la Plataforma |
-| :--- | :--- | :--- |
-| **Estructura** | HTML5 Semántico | Maquetación modular independiente por caso clínico (`index.html`, `acv.html`, `parkinson.html`) |
-| **Estilos & Layout** | CSS3 (Flexbox & CSS Grid) | Diseño responsivo adaptativo, paleta cromática clínica y diseño tipográfico con Google Fonts (*Playfair Display* e *Inter*) |
-| **Lógica e Interacción** | JavaScript (Vanilla ES6+) | Manipulación del DOM, eventos de usuario y control de carruseles informativos |
-| **Renderizado 3D** | Google `<model-viewer>` | Integración de archivos `.glb` con controles orbitales de cámara, sombras y renderizado WebGL acelerado por GPU |
-
----
-
-## Características Clave y Experiencia de Usuario (UI/UX)
-
-* **Manipulación 3D en Tiempo Real:** Los modelos anatómicos permiten rotación 360°, zoom dinámico y reajuste de punto focal sin perder tasa de fotogramas.
-* **Carruseles de Infografías Asíncronos:** Sistema de diapositivas para revisar el diagnóstico, síntomas y tratamiento secuencialmente.
-* **Arquitectura de Carga Liviana:** Carga modular de assets y modelos 3D que previene el bloqueo de renderizado inicial (*First Contentful Paint*).
-* **Adaptabilidad Móvil (Mobile First):** Ajuste automático de controles e interfaces táctiles para gestos de arrastre en teléfonos.
-
----
-
-## <a name="vistas"></a>Vistas Detalladas
-
-<table width="100%">
-  <tr>
-    <td width="50%" align="center">
-      <b>Caso Clínico: ACV (Accidente Cerebrovascular)</b><br><br>
-      <img src="Pag_ACV.PNG" alt="Caso Clínico ACV" width="100%"/>
-    </td>
-    <td width="50%" align="center">
-      <b>Caso Clínico: Enfermedad de Parkinson</b><br><br>
-      <img src="Pag_Parkinson.PNG" alt="Caso Clínico Parkinson" width="100%"/>
-    </td>
-  </tr>
-</table>
-
----
-
-## Estructura del Proyecto
-
-El repositorio está organizado con una arquitectura limpia de archivos web:
-
-```text
-/
-├── index.html          # Portal principal con el catálogo de casos clínicos
-├── acv.html            # Módulo especializado: Accidente Cerebrovascular
-├── parkinson.html      # Módulo especializado: Enfermedad de Parkinson
-├── style.css           # Hoja de estilos globales, utilidades de Grid/Flex y Responsive UI
-├── script.js           # Controlador Vanilla JS para carruseles e interactividad
-└── assets/             # Modelos tridimensionales (.glb) e infografías médicas
-```
-
+Proyecto-Casos-Cl-nicos/
+├── index.html
+├── acv.html
+├── alzheimer.html
+├── parkinson.html
+├── manguito.html
+├── README.md
+├── css/
+│   └── style.css
+├── js/
+│   └── script.js
+└── assets/
+    ├── images/
+    │   ├── Infografías e ilustraciones
+    │   └── Capturas de pantalla
+    └── models/
+        └── Modelos anatómicos .glb
 ## Recursos del Repositorio
 
 * **Plataforma Web Desplegada:** [Explorar Casos Clínicos en GitHub Pages](https://camiloalarcon25.github.io/Proyecto-Casos-Cl-nicos/)
