@@ -4,7 +4,7 @@ Sitio web educativo que reúne casos clínicos y recursos visuales para explorar
 
 ## Sitio web
 
-[Visitar la plataforma en GitHub Pages](https://camiloalarcon25.github.io/Proyecto-Casos-Cl-nicos/)
+[Visitar la plataforma en GitHub Pages](https://camiloalarcon25.github.io/Casos_Clinicos/index.html)
 
 [← Volver al portafolio principal](https://camiloalarcon25.github.io/Mi_Portafolio_v1/)
 
